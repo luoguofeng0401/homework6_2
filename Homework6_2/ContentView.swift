@@ -7,15 +7,20 @@
 
 import SwiftUI
 
+
 struct ContentView: View {
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List(Song.all) { song in
+                NavigationLink {
+                    PlayerView(song: song)
+                } label: {
+                    Label(song.name, systemImage: "music.note")
+                }
+            }
+            .navigationTitle("歌曲")
         }
-        .padding()
     }
 }
 
